@@ -2,6 +2,7 @@
 
 Biblioteca de autenticação para Go com suporte a login local, OAuth2 multi-provider e AT Protocol (Bluesky).
 
+[![Go Reference](https://pkg.go.dev/badge/github.com/PassportGo/PassportGo.svg)](https://pkg.go.dev/github.com/PassportGo/PassportGo)
 [![Go Version](https://img.shields.io/badge/go-1.22+-blue)](https://go.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -27,7 +28,7 @@ Biblioteca de autenticação para Go com suporte a login local, OAuth2 multi-pro
 - **OAuth2** com GitHub, Google, Discord, Twitch
 - **Bluesky / AT Protocol** — único no ecossistema Go com suporte a DPoP + PKCE + handle resolution
 - **Sem mágica**: você injeta o `UserStore`, registra cada provider explicitamente, monta suas próprias rotas
-- **Multi-framework**: Gin, Chi e `net/http` puro com a mesma API
+- **Multi-framework**: Gin (adapter oficial), Chi e `net/http` puro
 - **Multi-database**: SQLite, PostgreSQL ou sua própria implementação (via interface)
 - **Sessões** com limpeza automática em background
 
@@ -36,17 +37,27 @@ Biblioteca de autenticação para Go com suporte a login local, OAuth2 multi-pro
 ## Instalação
 
 ```bash
-go get github.com/PassportGo/PassportGo
+go get github.com/PassportGo/PassportGo@v0.1.0
 ```
 
-Ou, se estiver consumindo localmente via `replace`:
+> **Nota:** se você for consumir uma versão em desenvolvimento (sem tag):
+>
+> ```bash
+> go get github.com/PassportGo/PassportGo@main
+> ```
+
+Requisitos:
+
+- **Go 1.22+** (para `r.PathValue`)
+- **Go 1.27.5+** na prática — as dependências (`indigo`, `quic-go`) exigem essa versão no `go.mod`
+
+### Consumo local (dev)
+
+Se você está editando a lib e quer testar num projeto separado, use `replace` no `go.mod` do seu projeto:
 
 ```
-// no go.mod do seu projeto
 replace github.com/PassportGo/PassportGo => /caminho/local/PassportGo-V2
 ```
-
-Requisitos: **Go 1.22+** (para `r.PathValue`).
 
 ---
 
@@ -63,9 +74,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"PassportGo-v2/passport"
-	pgin "PassportGo-v2/passport/gin"
-	"PassportGo-v2/store"
+	"github.com/PassportGo/PassportGo/passport"
+	pgin "github.com/PassportGo/PassportGo/passport/gin"
+	"github.com/PassportGo/PassportGo/store"
 )
 
 func main() {
@@ -144,7 +155,7 @@ Retorna erro se `cfg.Store == nil`. **Nenhum arquivo é criado em disco** — o 
 
 ### `*App` — Handlers HTTP (retornam `http.Handler`)
 
-Todos podem ser usados com Chi, net/http direto, ou encapsulados via `pgin.*`:
+Todos podem ser usados com Chi, `net/http` direto, ou encapsulados via `pgin.*`:
 
 | Método | Path esperado | Descrição |
 |---|---|---|
@@ -175,6 +186,10 @@ app.UseGoogle(cfg   auth.ProviderConfig) error
 app.UseDiscord(cfg  auth.ProviderConfig) error
 app.UseTwitch(cfg   auth.ProviderConfig) error
 app.UseBluesky(clientID, callbackURL string) error
+
+// HasBluesky retorna true se UseBluesky foi chamado com sucesso.
+// Útil para montar as rotas específicas de Bluesky condicionalmente.
+app.HasBluesky() bool
 ```
 
 ### `auth.ProviderConfig`
@@ -403,7 +418,7 @@ app, _ := passport.New(passport.Config{Store: &MyStore{}})
 ### Gin (adapter oficial)
 
 ```go
-import pgin "PassportGo-v2/passport/gin"
+import pgin "github.com/PassportGo/PassportGo/passport/gin"
 
 r.POST("/login", pgin.Login(app))
 r.GET("/oauth/:provider", pgin.OAuthBegin(app))
@@ -502,6 +517,8 @@ TWITCH_CLIENT_SECRET=...
 
 BLUESKY_ENABLED=true
 ```
+
+> **Nota:** o `.env` é carregado pelo `examples/gin-app/main.go`. Se você usa outro diretório como working directory, ajuste o path no `loadDotEnv`.
 
 ---
 
