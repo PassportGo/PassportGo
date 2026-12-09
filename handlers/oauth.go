@@ -5,8 +5,8 @@ import (
 	"encoding/base64"
 	"net/http"
 
-	"PassportGo-v2/auth"
-	"PassportGo-v2/store"
+	"github.com/PassportGo/PassportGo/auth"
+	"github.com/PassportGo/PassportGo/store"
 )
 
 // Cookie de state por provider — evita colisão se o usuário

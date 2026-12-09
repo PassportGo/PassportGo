@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"PassportGo-v2/models"
+	"github.com/PassportGo/PassportGo/models"
 )
 
 var (

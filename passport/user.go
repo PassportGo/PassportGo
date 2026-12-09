@@ -1,7 +1,7 @@
 package passport
 
 import (
-	"PassportGo-v2/models"
+	"github.com/PassportGo/PassportGo/models"
 	"context"
 )
 

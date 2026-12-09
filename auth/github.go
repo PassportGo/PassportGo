@@ -1,7 +1,7 @@
 package auth
 
 import (
-	"PassportGo-v2/config"
+	"github.com/PassportGo/PassportGo/config"
 	"context"
 	"encoding/json"
 	"errors"
@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"os"
 
-	"PassportGo-v2/models"
+	"github.com/PassportGo/PassportGo/models"
 
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/github"

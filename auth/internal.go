@@ -5,7 +5,7 @@ import (
 	"errors"
 	"sync"
 
-	"PassportGo-v2/models"
+	"github.com/PassportGo/PassportGo/models"
 
 	"golang.org/x/oauth2"
 )

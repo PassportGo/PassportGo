@@ -4,7 +4,7 @@ import (
 	"errors"
 	"strings"
 
-	"PassportGo-v2/models"
+	"github.com/PassportGo/PassportGo/models"
 )
 
 func ValidateRegister(req models.RegisterRequest) error {

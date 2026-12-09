@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"PassportGo-v2/store"
+	"github.com/PassportGo/PassportGo/store"
 )
 
 const (

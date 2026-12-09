@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"time"
 
-	"PassportGo-v2/models"
+	"github.com/PassportGo/PassportGo/models"
 
 	"modernc.org/sqlite"
 	sqlite3 "modernc.org/sqlite/lib"

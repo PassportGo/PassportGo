@@ -3,7 +3,7 @@ package auth_test
 import (
 	"testing"
 
-	"PassportGo-v2/auth"
+	"github.com/PassportGo/PassportGo/auth"
 )
 
 func TestHashPassword_VerifyCorreta(t *testing.T) {

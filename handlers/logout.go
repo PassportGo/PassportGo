@@ -3,7 +3,7 @@ package handlers
 import (
 	"net/http"
 
-	"PassportGo-v2/auth"
+	"github.com/PassportGo/PassportGo/auth"
 )
 
 type LogoutHandler struct {

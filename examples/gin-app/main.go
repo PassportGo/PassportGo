@@ -8,10 +8,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"PassportGo-v2/auth"
-	"PassportGo-v2/passport"
-	pgin "PassportGo-v2/passport/gin"
-	"PassportGo-v2/store"
+	"github.com/PassportGo/PassportGo/auth"
+	"github.com/PassportGo/PassportGo/passport"
+	pgin "github.com/PassportGo/PassportGo/passport/gin"
+	"github.com/PassportGo/PassportGo/store"
 )
 
 func main() {

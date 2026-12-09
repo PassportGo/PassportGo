@@ -3,7 +3,7 @@ package passport
 import (
 	"strings"
 
-	"PassportGo-v2/auth"
+	"github.com/PassportGo/PassportGo/auth"
 )
 
 // UseGitHub registra o provider GitHub. OAuth2 padrão.

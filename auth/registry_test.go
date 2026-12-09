@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"testing"
 
-	"PassportGo-v2/auth"
-	"PassportGo-v2/models"
+	"github.com/PassportGo/PassportGo/auth"
+	"github.com/PassportGo/PassportGo/models"
 )
 
 type fakeStrategy struct{ name string }

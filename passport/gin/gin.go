@@ -3,7 +3,7 @@ package gin
 import (
 	"net/http"
 
-	"PassportGo-v2/passport"
+	"github.com/PassportGo/PassportGo/passport"
 
 	"github.com/gin-gonic/gin"
 )

@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"time"
 
-	"PassportGo-v2/auth"
-	"PassportGo-v2/handlers"
+	"github.com/PassportGo/PassportGo/auth"
+	"github.com/PassportGo/PassportGo/handlers"
 )
 
 // SessionCookieName é o nome do cookie de sessão setado pela lib.

@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"PassportGo-v2/models"
+	"github.com/PassportGo/PassportGo/models"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"

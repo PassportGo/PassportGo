@@ -5,8 +5,8 @@ import (
 	"errors"
 	"net/http"
 
-	"PassportGo-v2/models"
-	"PassportGo-v2/store"
+	"github.com/PassportGo/PassportGo/models"
+	"github.com/PassportGo/PassportGo/store"
 )
 
 type LocalStrategy struct {

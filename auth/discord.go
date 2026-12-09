@@ -1,8 +1,8 @@
 package auth
 
 import (
-	"PassportGo-v2/config"
-	"PassportGo-v2/models"
+	"github.com/PassportGo/PassportGo/config"
+	"github.com/PassportGo/PassportGo/models"
 	"context"
 	"encoding/json"
 	"fmt"

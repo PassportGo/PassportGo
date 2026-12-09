@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"PassportGo-v2/auth"
+	"github.com/PassportGo/PassportGo/auth"
 )
 
 // New cria a App. Nenhum banco é criado silenciosamente — Store é obrigatório.

@@ -1,7 +1,7 @@
 package auth
 
 import (
-	"PassportGo-v2/config"
+	"github.com/PassportGo/PassportGo/config"
 	"context"
 
 	"github.com/bluesky-social/indigo/atproto/auth/oauth"

@@ -6,7 +6,7 @@ import (
 	"errors"
 	"net/http"
 
-	"PassportGo-v2/models"
+	"github.com/PassportGo/PassportGo/models"
 )
 
 type Strategy interface {

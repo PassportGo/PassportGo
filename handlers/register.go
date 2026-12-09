@@ -6,9 +6,9 @@ import (
 	"log"
 	"net/http"
 
-	"PassportGo-v2/auth"
-	"PassportGo-v2/models"
-	"PassportGo-v2/store"
+	"github.com/PassportGo/PassportGo/auth"
+	"github.com/PassportGo/PassportGo/models"
+	"github.com/PassportGo/PassportGo/store"
 )
 
 type RegisterHandler struct {
