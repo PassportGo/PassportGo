@@ -1,0 +1,10 @@
+@"
+*.exe
+*.db
+*.db-shm
+*.db-wal
+cookies.txt
+body.json
+.env
+.idea/
+"@ | Out-File -Encoding utf8 .gitignore
